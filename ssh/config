@@ -1,0 +1,24 @@
+Host *
+    # Verify server identity; never silently accept changed host keys.
+    StrictHostKeyChecking yes
+    UpdateHostKeys yes
+    VerifyHostKeyDNS no
+
+    # Do not expose local authentication or graphical sessions.
+    ForwardAgent no
+    ForwardX11 no
+    ForwardX11Trusted no
+
+    # Disable implicit local command execution.
+    PermitLocalCommand no
+    EnableEscapeCommandline no
+
+    # Do not inherit configured port forwards into connections.
+    ClearAllForwardings yes
+
+    # Prefer the explicitly configured identity when specified.
+    IdentitiesOnly yes
+
+    # Keep OpenSSH's maintained defaults for cryptographic algorithms.
+    # Do not override Ciphers, MACs, KexAlgorithms or HostKeyAlgorithms.
+

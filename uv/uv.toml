@@ -1,0 +1,15 @@
+# Default package index
+[[index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+# Network reliability
+http-timeout = 180
+http-connect-timeout = 20
+http-retries = 5
+
+# Controlled resource usage
+concurrent-downloads = 4
+concurrent-builds = 4
+link-mode = "copy"

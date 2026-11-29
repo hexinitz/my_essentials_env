@@ -1,0 +1,178 @@
+# 
+# Sway Config ~/.config/sway/config
+#
+
+font pango:Hack Nerd Font Mono 9
+
+### Variables
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term foot
+set $menu fuzzel
+
+#set $cursor_theme Adwaita
+#seat seat0 xcursor_theme $cursor_theme 12
+seat * xcursor_theme phinger-cursors-dark 24
+
+### Output configuration
+output * bg /hdd/Pictures/wallpapers/ascii.png fill
+ 
+hide_edge_borders none
+default_border pixel 1
+default_floating_border pixel 1
+titlebar_border_thickness 1
+titlebar_padding 1 1
+
+# App Configs
+for_window [app_id="^.*"] title_format "%app_id"
+for_window [class="^.*"] title_format "%class"
+for_window [window_role="^(dialog|task_dialog|pop-up|bubble)$"] floating enable
+
+# Color definitions: <border> <background> <text> <indicator> <child_border>
+client.focused          #808080 #2a2a2a #ffffff #808080 #808080
+client.focused_inactive #505050 #1a1a1a #bbbbbb #505050 #505050
+client.unfocused        #303030 #080808 #888888 #303030 #303030
+client.urgent           #cc5555 #3a1515 #ffffff #cc5555 #cc5555
+
+### Input configuration
+input type:pointer accel_profile flat
+input type:keyboard xkb_layout us
+
+### Key bindings
+#
+# Basics:
+#
+    bindsym $mod+Return exec $term
+    bindsym $mod+Shift+q kill
+    bindsym $mod+d exec XDG_DATA_DIRS="$HOME/.local/share" $menu
+
+    floating_modifier $mod normal
+
+    bindsym $mod+Shift+c reload
+    # bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+# Moving around:
+#
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+
+# Workspaces:
+#
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7
+    bindsym $mod+Shift+8 move container to workspace number 8
+    bindsym $mod+Shift+9 move container to workspace number 9
+    bindsym $mod+Shift+0 move container to workspace number 10
+
+# Layout stuff:
+#
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    bindsym $mod+f fullscreen
+
+    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+space focus mode_toggle
+    bindsym $mod+a focus parent
+
+# Scratchpad:
+#
+    bindsym $mod+Shift+minus move scratchpad
+    bindsym $mod+minus scratchpad show
+
+# Resizing containers:
+#
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Utilities:
+#
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+    
+    bindsym $mod+F12 exec ddcutil setvcp 10 + 10 --sleep-multiplier .1 --noverify
+    bindsym $mod+F11 exec ddcutil setvcp 10 - 10 --sleep-multiplier .1 --noverify
+    bindsym $mod+F10 exec ddcutil setvcp 12 + 5 --sleep-multiplier .1 --noverify
+    bindsym $mod+F9  exec ddcutil setvcp 12 - 5 --sleep-multiplier .1 --noverify   
+
+    bindsym Print exec grim /hdd/Pictures/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png
+    bindsym $mod+Print exec grim -g "$(slurp)" /hdd/Pictures/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png
+
+### Status Bar:
+#
+bar {
+    height 11
+    position top
+    status_command ~/.config/sway/statusbar.sh
+    colors {
+#        background         #141417
+        background	   #080808
+        statusline         #b5b5bc
+        separator          #3f3f46
+        focused_workspace  #3f3f46   #27272a    #ffffff
+        active_workspace   #141417   #18181b    #a1a1aa
+        inactive_workspace #141417   #141417   #71717a
+        urgent_workspace   #7f1d1d   #4c0519    #fca5a5
+    }
+}
+
+include /etc/sway/config.d/*

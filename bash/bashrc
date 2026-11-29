@@ -1,0 +1,76 @@
+# ~/.bashrc
+#
+# If not running interactively, don't do anything
+
+# Initial Setup
+[[ $- != *i* ]] && return
+
+# Starting Tmux As Default
+trap 'printf "\n"' SIGINT
+if [ -f ~/.bash_aliases ]; then
+  . ~/.bash_aliases
+fi
+
+# Prompt Setup
+set_prompt() {
+
+  # Local Setup
+  local EXIT=$?
+  local U_COL="\[\e[32;1m\]"
+  local DIR_COL="\[\e[36;1m\]"
+  local VENV_COL="\[\e[33;1m\]"
+  local RED="\[\e[31;1m\]"
+  local RESET="\[\e[0m\]"
+  local VENV_NAME=""
+  local VENV_PREFIX=""
+
+  if [ -n "$VIRTUAL_ENV" ]; then
+    VENV_NAME="$(basename "$VIRTUAL_ENV")"
+    if [ "$VENV_NAME" = ".venv" ] || [ "$VENV_NAME" = "venv" ]; then
+      VENV_NAME="$(basename "$(dirname "$VIRTUAL_ENV")")"
+    fi
+    VENV_PREFIX="(${VENV_COL}${VENV_NAME}${RESET})"
+  fi
+
+  PS1="${VENV_PREFIX}${U_COL}::${RESET}[${DIR_COL}\w${RESET}]\$ "
+
+  if [ $EXIT -ne 0 ]; then
+    PS1+="${RED}[$EXIT]${RESET} "
+  fi
+}
+
+force_color_prompt=yes
+
+# PATH Setup
+case ":$PATH:" in
+*":$HOME/.local/bin:"*) ;;
+*) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+# Exports
+export MANPAGER='nvim +Man!'
+export HISTFILE="$HOME/.bash_history"
+export HISTFILESIZE=10000
+export HISTSIZE=10000
+export EDITOR=nvim
+export VISUAL=nvim
+export HISTCONTROL=ignoredups:erasedups
+export HISTIGNORE="ls:ll:cd:cd -:pwd:exit:clear:history:shutdown*:reboot*"
+
+# Shopt Setup
+shopt -s histappend
+shopt -s cdspell
+shopt -s dirspell
+shopt -s autocd
+shopt -s checkwinsize
+shopt -s globstar
+shopt -s nullglob
+shopt -s extglob
+shopt -s no_empty_cmd_completion
+
+# Bash Completion
+bind "set completion-ignore-case on"
+bind "set show-all-if-ambiguous on"
+
+# Prompt
+PROMPT_COMMAND="history -a; history -c; history -r; set_prompt"

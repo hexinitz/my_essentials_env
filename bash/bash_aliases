@@ -1,0 +1,18 @@
+#
+# ~/.bash_aliases
+#
+
+# Default Aliases
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+alias diff='diff --color=auto'
+alias ip='ip -color=auto'
+alias rm='rm -I'
+alias cp='cp -i'
+alias mv='mv -i'
+alias vi='nvim'
+alias vim='nvim'
+alias learn='cd ~/videos/ai/ && ls'
+alias shutdown='shutdown --no-wall'
